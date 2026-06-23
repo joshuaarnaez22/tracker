@@ -2,17 +2,21 @@ import { Search, SlidersHorizontal } from 'lucide-react'
 import { STATUSES, PRIORITIES } from '../../lib/types'
 import { useProjectStore } from '../../store/useProjectStore'
 import { Button } from '../ui/Button'
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { debounce } from '../../lib/utils'
 
 export function ProjectFilters() {
   const { filters, setFilter, resetFilters } = useProjectStore()
+  const [searchInput, setSearchInput] = useState(filters.search)
 
   const debouncedSearch = useRef(
     debounce((val: string) => setFilter('search', val), 300)
   ).current
 
+  useEffect(() => { setSearchInput(filters.search) }, [filters.search])
+
   const onSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchInput(e.target.value)
     debouncedSearch(e.target.value)
   }, [debouncedSearch])
 
@@ -23,7 +27,7 @@ export function ProjectFilters() {
       <div className="relative flex-1">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         <input
-          defaultValue={filters.search}
+          value={searchInput}
           onChange={onSearch}
           placeholder="Search by client or project name…"
           aria-label="Search projects"

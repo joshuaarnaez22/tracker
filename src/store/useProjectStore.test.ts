@@ -25,6 +25,7 @@ describe('useProjectStore', () => {
   it('addProject appends and increments id', () => {
     const { addProject } = useProjectStore.getState()
     const { id: _id, ...data } = sample
+    void _id // drop id; addProject assigns its own
     addProject(data)
     addProject(data)
     const { projects, nextId } = useProjectStore.getState()

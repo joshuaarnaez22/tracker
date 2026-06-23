@@ -39,6 +39,9 @@ export default function App() {
     }
   }
 
+  // Initial data fetch on mount. `load` also powers the error-state retry
+  // button, so it's defined above rather than inlined here.
+  // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect
   useEffect(() => { load() }, [])
 
   const filtered = useMemo(() => {
